@@ -139,15 +139,26 @@ nav.main a:hover { border-color: var(--teal-bright); color: var(--teal-bright); 
 
 .product { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 42px; align-items: start; }
 .main-shot {
-  background: #000; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-  aspect-ratio: 3 / 2; box-shadow: var(--shadow);
+  position: relative; background: #000; border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; aspect-ratio: 3 / 2; box-shadow: var(--shadow);
 }
-.main-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.main-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .main-shot img.contain { object-fit: contain; background: #000; }
-.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.shot-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 42px; height: 42px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(7, 16, 18, 0.78); color: white; font-size: 28px; line-height: 1;
+}
+.shot-nav.prev { left: 12px; }
+.shot-nav.next { right: 12px; }
+.shot-nav:hover { background: var(--teal); }
+.thumbs {
+  display: flex; gap: 12px; margin-top: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding-bottom: 4px;
+}
 .thumbs button {
-  padding: 0; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: #000;
-  cursor: pointer; aspect-ratio: 3 / 2;
+  flex: 0 0 31%; padding: 0; border: 2px solid var(--line); border-radius: 12px; overflow: hidden;
+  background: #000; cursor: pointer; aspect-ratio: 3 / 2; scroll-snap-align: start;
 }
 .thumbs button[aria-pressed="true"] { border-color: var(--teal-bright); box-shadow: 0 0 0 3px rgba(62, 201, 212, 0.28); }
 .thumbs img { width: 100%; height: 100%; object-fit: cover; }
@@ -398,12 +409,35 @@ footer .contact a { font-family: var(--display); font-weight: 700; font-size: 28
       <div class="gallery">
         <div class="main-shot">
           <img id="mainimg" src="images/dumpster.jpg" width="2048" height="1536" alt="Black Bin Hooked roll-off dumpster sitting in a grassy field">
+          <button type="button" class="shot-nav prev" id="shotprev" aria-label="Previous photo">‹</button>
+          <button type="button" class="shot-nav next" id="shotnext" aria-label="Next photo">›</button>
         </div>
         <div class="thumbs">
           <button type="button" aria-pressed="true" data-src="images/dumpster.jpg" data-fit="cover" data-alt="Black Bin Hooked roll-off dumpster sitting in a grassy field" aria-label="Show the dumpster in the field">
             <img src="images/dumpster.jpg" alt="">
           </button>
-          <button type="button" class="fit" aria-pressed="false" data-src="images/truck.jpg" data-fit="contain" data-alt="Bin Hooked roll-off truck carrying a black dumpster at a house under construction" aria-label="Show the delivery truck">
+          <button type="button" aria-pressed="false" data-src="images/784620935_122111186091415474_4148263557866766773_n.jpg" data-fit="cover" data-alt="White Bin Hooked roll-off truck carrying a blue dumpster on a grassy lot" aria-label="Show the truck with a blue dumpster">
+            <img src="images/784620935_122111186091415474_4148263557866766773_n.jpg" alt="">
+          </button>
+          <button type="button" aria-pressed="false" data-src="images/829115771_122122408743415474_7842591896992541799_n.jpg" data-fit="cover" data-alt="Bin Hooked roll-off truck parked at night with a black dumpster on the bed" aria-label="Show the truck at night">
+            <img src="images/829115771_122122408743415474_7842591896992541799_n.jpg" alt="">
+          </button>
+          <button type="button" aria-pressed="false" data-src="images/861358774_122126839665415474_8654285216876832250_n.jpg" data-fit="cover" data-alt="Bin Hooked hoist loading construction debris into a black dumpster" aria-label="Show a bin being loaded">
+            <img src="images/861358774_122126839665415474_8654285216876832250_n.jpg" alt="">
+          </button>
+          <button type="button" aria-pressed="false" data-src="images/922441678_122134165437415474_2868334446210107042_n.jpg" data-fit="cover" data-alt="Bin Hooked truck setting a dumpster down at night" aria-label="Show a nighttime drop-off">
+            <img src="images/922441678_122134165437415474_2868334446210107042_n.jpg" alt="">
+          </button>
+          <button type="button" aria-pressed="false" data-src="images/920721712_122134165431415474_6899461309147379701_n.jpg" data-fit="cover" data-alt="Roll-off truck loading a dumpster at night beside another bin" aria-label="Show a dumpster being loaded at night">
+            <img src="images/920721712_122134165431415474_6899461309147379701_n.jpg" alt="">
+          </button>
+          <button type="button" aria-pressed="false" data-src="images/917342869_122134165455415474_7202798637050914850_n.jpg" data-fit="cover" data-alt="Open end of a black Bin Hooked dumpster" aria-label="Show the open end of a dumpster">
+            <img src="images/917342869_122134165455415474_7202798637050914850_n.jpg" alt="">
+          </button>
+          <button type="button" aria-pressed="false" data-src="images/900478048_122130844977415474_1856498663451808360_n.jpg" data-fit="cover" data-alt="Bin Hooked sign hanging in an office lobby" aria-label="Show the office sign">
+            <img src="images/900478048_122130844977415474_1856498663451808360_n.jpg" alt="">
+          </button>
+          <button type="button" class="fit" aria-pressed="false" data-src="images/truck.jpg" data-fit="contain" data-alt="Bin Hooked roll-off truck carrying a black dumpster at a house under construction" aria-label="Show the delivery truck graphic">
             <img src="images/truck.jpg" alt="">
           </button>
           <button type="button" class="fit" aria-pressed="false" data-src="images/logo.jpg" data-fit="contain" data-alt="Bin Hooked Dumpster Rentals LLC logo" aria-label="Show the Bin Hooked logo">
@@ -653,17 +687,25 @@ footer .contact a { font-family: var(--display); font-weight: 700; font-size: 28
 <script>
 (function () {
   var main = document.getElementById('mainimg');
-  var thumbs = document.querySelectorAll('.thumbs button');
-  thumbs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      main.src = b.getAttribute('data-src');
-      main.alt = b.getAttribute('data-alt');
-      main.classList.toggle('contain', b.getAttribute('data-fit') === 'contain');
-      thumbs.forEach(function (o) {
-        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
-      });
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumbs button'));
+  var shot = 0;
+  function showShot(index) {
+    shot = (index + thumbs.length) % thumbs.length;
+    var b = thumbs[shot];
+    main.src = b.getAttribute('data-src');
+    main.alt = b.getAttribute('data-alt');
+    main.classList.toggle('contain', b.getAttribute('data-fit') === 'contain');
+    thumbs.forEach(function (o) {
+      o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
     });
+    var strip = b.parentNode;
+    strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+  }
+  thumbs.forEach(function (b, i) {
+    b.addEventListener('click', function () { showShot(i); });
   });
+  document.getElementById('shotprev').addEventListener('click', function () { showShot(shot - 1); });
+  document.getElementById('shotnext').addEventListener('click', function () { showShot(shot + 1); });
 
   var mb = document.getElementById('menubtn');
   var nav = document.getElementById('mainnav');
